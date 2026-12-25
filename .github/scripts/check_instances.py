@@ -36,6 +36,7 @@ SUITES = [
     ("domain/template.schema.json", Path("tests/template")),
     ("domain/v2.0.0/template.schema.json", Path("tests/v2.0.0/template")),
     ("domain/v2.0.0/event.schema.json", Path("tests/v2.0.0/event")),
+    ("domain/v3.0.0/template.schema.json", Path("tests/v3.0.0/template")),
     ("domain/access-grant-log-row.schema.json", Path("tests/access-grant-log-row")),
     ("domain/v1.0.0/access-grant-log-row.schema.json", Path("tests/access-grant-log-row")),
     ("domain/access-grant-alert.schema.json", Path("tests/access-grant-alert")),
@@ -54,6 +55,8 @@ EXAMPLE_SCHEMAS = [
     "domain/v2.0.0/event.schema.json",
     "domain/v2.0.0/template.schema.json",
     "domain/v2.0.0/expected-transfer.schema.json",
+    "domain/v3.0.0/template.schema.json",
+    "domain/v3.0.0/expected-transfer.schema.json",
 ]
 # The version 2 approver subject must hold a character outside Python's
 # str.isspace set, the test ledger-service's verifier applies through

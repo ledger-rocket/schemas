@@ -14,7 +14,7 @@ fails loudly here rather than being resolved incorrectly.
 
 A latest schema and its ``v1.0.0/`` copy usually share one ``$id``: the
 latest URL (defs, event, expected-transfer) or the versioned URL (template,
-workflow). The ``v2.0.0/`` files and the access-grant ``v1.0.0/`` copies carry
+workflow). The ``v2.0.0/`` and ``v3.0.0/`` files and the access-grant ``v1.0.0/`` copies carry
 their own versioned ``$id``, different from the latest file's, so that one
 validator can load two versions of them. Reuse is allowed only between a
 latest schema and its frozen copies; any other ``$id`` reuse is not.
