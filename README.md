@@ -105,9 +105,17 @@ domain/v3.0.0/expected-transfer.schema.json
 | template `variables[].type` | `string`, `integer`, `boolean` | also `money`: the exported value is decimal text, `^-?(?:0\|[1-9][0-9]{0,32})$`; `integer` stays a JSON number, for counts |
 
 A JSON number in one of the two amount fields is refused. All other fields and rules are those of `domain/template.schema.json`; a literal `legs[].amount` stays a JSON integer.
-There is no v3.0.0 event schema, because the event input does not change. The event of a template example is `$defs/exampleEvent` in the template schema. Its `$schema` still names a v1 event URL, as a label.
+The event of a template example is `$defs/exampleEvent` in the template schema. Its `$schema` still names a v1 event URL, as a label.
 Each v3.0.0 file has its own `$id`, and every `$ref` in it stays inside v3.0.0. The unversioned, v1.0.0 and v2.0.0 files do not change, so a service reads text amounts only after it moves to the v3.0.0 URLs. accounting-rule-engine and event-service2 move together.
 The fixtures under `tests/v3.0.0/` are checked in CI by `.github/scripts/check_instances.py`.
+
+### Why v3.0.0 has the v1 names
+
+A version number gives the order of publication. It does not name a set of field names. For templates and expected transfers, v3.0.0 follows v1, not v2.0.0. A reader of a v2.0.0 file does not move to v3.0.0.
+
+- accounting-rule-engine and event-service2 use the v1 names for templates today, and event-service2 refuses a v2.0.0 key in the event of a template example. No service loads the v2.0.0 template or expected-transfer file.
+- v3.0.0 has no event schema and no workflow schema, because neither contract changes. The newest event schema stays v2.0.0. Do not publish an event schema under v3.0.0.
+- The next major version of any schema takes the next free number, v4.0.0, and uses the v2.0.0 names. Two changes are planned for it: the event with `workflow_id` and `step_code` required (PRO-16061), and the template with the v2.0.0 names, text amounts and `money` (PRO-19354).
 
 ## Editor Integration
 
