@@ -88,6 +88,35 @@ The engine parses the wire string once at the boundary, `extra_metadata` instant
 `$defs/unixTimestamp` is `$defs/timestamp` in v2.0.0, `$defs/positiveAmount` and `$defs/nonNegativeAmount` are integer strings, and `$defs/displayName` is new.
 The fixtures under `tests/v2.0.0/` and the root `examples` of the v2.0.0 schemas are checked in CI by `.github/scripts/check_instances.py`.
 
+## v3.0.0
+
+v3.0.0 changes the money values of the template contract from JSON numbers to decimal text (PRO-9017). It keeps the v1 field names, so it does not include the v2.0.0 renames. It holds three files:
+
+```
+common/v3.0.0/defs.schema.json
+domain/v3.0.0/template.schema.json
+domain/v3.0.0/expected-transfer.schema.json
+```
+
+| Field | v1 | v3.0.0 |
+| --- | --- | --- |
+| template `examples[].event_request.amount` | JSON integer, 0 to 9223372036854775807 | decimal text, `"0"` to `"9223372036854775807"`, no sign, no leading zero |
+| `examples[].expected_transfers[].amount`, and `amount` of the expected transfer | JSON integer, 1 or more | decimal text, `"1"` to `"9223372036854775807"` |
+| template `variables[].type` | `string`, `integer`, `boolean` | also `money`: the exported value is decimal text, `^-?(?:0\|[1-9][0-9]{0,32})$`; `integer` stays a JSON number, for counts |
+
+A JSON number in one of the two amount fields is refused. All other fields and rules are those of `domain/template.schema.json`; a literal `legs[].amount` stays a JSON integer.
+The event of a template example is `$defs/exampleEvent` in the template schema. Its `$schema` still names a v1 event URL, as a label.
+Each v3.0.0 file has its own `$id`, and every `$ref` in it stays inside v3.0.0. The unversioned, v1.0.0 and v2.0.0 files do not change, so a service reads text amounts only after it moves to the v3.0.0 URLs. accounting-rule-engine and event-service2 move together.
+The fixtures under `tests/v3.0.0/` are checked in CI by `.github/scripts/check_instances.py`.
+
+### Why v3.0.0 has the v1 names
+
+A version number gives the order of publication. It does not name a set of field names. For templates and expected transfers, v3.0.0 follows v1, not v2.0.0. A reader of a v2.0.0 file does not move to v3.0.0.
+
+- accounting-rule-engine and event-service2 use the v1 names for templates today, and event-service2 refuses a v2.0.0 key in the event of a template example. No service loads the v2.0.0 template or expected-transfer file.
+- v3.0.0 has no event schema and no workflow schema, because neither contract changes. The newest event schema stays v2.0.0. Do not publish an event schema under v3.0.0.
+- The next major version of any schema takes the next free number, v4.0.0, and uses the v2.0.0 names. Two changes are planned for it: the event with `workflow_id` and `step_code` required (PRO-16061), and the template with the v2.0.0 names, text amounts and `money` (PRO-19354).
+
 ## Editor Integration
 
 Add a `$schema` declaration that points at the hosted URL—relative paths are intentionally unsupported:

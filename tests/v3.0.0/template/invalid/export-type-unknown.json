@@ -1,0 +1,22 @@
+{
+  "base": "money-export.json",
+  "set": {
+    "variables": [
+      {
+        "name": "needs_second_approver",
+        "value": "amount >= 1000000",
+        "type": "boolean",
+        "description": "The amount is 10,000.00 or more."
+      },
+      {
+        "name": "reconciliation__amount_minor",
+        "value": "amount",
+        "type": "decimal",
+        "export": true,
+        "description": "The amount to reconcile, in minor units."
+      }
+    ]
+  },
+  "keyword": "enum",
+  "path": "$.variables[1].type"
+}
