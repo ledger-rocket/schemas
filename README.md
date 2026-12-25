@@ -102,7 +102,7 @@ domain/v3.0.0/expected-transfer.schema.json
 | --- | --- | --- |
 | template `examples[].event_request.amount` | JSON integer, 0 to 9223372036854775807 | decimal text, `"0"` to `"9223372036854775807"`, no sign, no leading zero |
 | `examples[].expected_transfers[].amount`, and `amount` of the expected transfer | JSON integer, 1 or more | decimal text, `"1"` to `"9223372036854775807"` |
-| template `variables[].type` | `string`, `integer`, `boolean` | also `money`: the exported value is decimal text, `^-?(?:0|[1-9][0-9]{0,32})$`; `integer` stays a JSON number, for counts |
+| template `variables[].type` | `string`, `integer`, `boolean` | also `money`: the exported value is decimal text, `^-?(?:0\|[1-9][0-9]{0,32})$`; `integer` stays a JSON number, for counts |
 
 A JSON number in one of the two amount fields is refused. All other fields and rules are those of `domain/template.schema.json`; a literal `legs[].amount` stays a JSON integer.
 There is no v3.0.0 event schema, because the event input does not change. The event of a template example is `$defs/exampleEvent` in the template schema. Its `$schema` still names a v1 event URL, as a label.
