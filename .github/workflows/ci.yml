@@ -7,6 +7,10 @@ name: CI
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  # A merge queue entry runs these gates on the queued pull requests on top of
+  # main, and CI Success must report there.
+  merge_group:
+    types: [checks_requested]
   push:
     branches: [main]
 
